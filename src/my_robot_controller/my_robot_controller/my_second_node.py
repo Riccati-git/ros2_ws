@@ -1,6 +1,6 @@
-
 import rclpy
 from rclpy.node import Node
+import time
 
 
 class MyFirstNode(Node):
@@ -8,14 +8,14 @@ class MyFirstNode(Node):
     
     def __init__(self):
         super().__init__('my_second_node')
-#        self.get_logger().info('Привет из ROS 2!')
+        self.get_logger().info('Привет из ROS 2!')
         
         self.counter = 0
         self.create_timer(2, self.timer_callback)
     
     def timer_callback(self):
-        self.counter += 1
-        self.get_logger().info(f'Node 2 is alive!')
+        current_time = time.time()
+        self.get_logger().info(f'Время: {current_time}')
 
 
 def main(args=None):
